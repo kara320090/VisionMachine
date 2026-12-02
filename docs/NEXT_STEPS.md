@@ -1,20 +1,20 @@
 # 다음 개발 단위와 파트 간 인계
 
-아래 표에는 완료한 첫 단위와 다음 할 일을 구분했다. 현재 실제 기능은 [STATUS](STATUS.md), 장치 규격은 [HARDWARE](HARDWARE.md)를 따른다. 주차를 달력 날짜로 임의 변환하지 않는다.
+아래 표에는 완료한 첫 단위와 다음 할 일을 구분했다. 현재 실제 기능은 [STATUS](STATUS.md), 장치 규격은 [HARDWARE](../firmware/docs/HARDWARE.md)를 따른다. 주차를 달력 날짜로 임의 변환하지 않는다.
 
 | 순서/분야 | 공동 담당 | 첫 구현 단위와 파일 위치 | 완료·인계 기준 |
 |---|---|---|---|
 | 빌드됨: Android 첫 단위 | 이봉헌·유재윤 | `apps/android/` Kotlin/Compose 프로젝트/Gradle wrapper, 원본 URI 촬영·사진 저장 | APK 컴파일 완료. 촬영·취소·복귀 실기기 시험과 공통 API DTO·서버 전송은 다음 인계 |
 | 완료: 로컬 서버 첫 단위 | 정회서·이봉헌 | `server/src/vm_server/inspections.py` multipart 업로드·단건 조회 | 합성 JPEG/PNG·해시 검증, 사진/메타데이터 저장, 동일 ID 재시도·409 충돌·재시작 조회 시험 통과. 인증·실기기 연동은 후속 |
 | 동시에 시작: 데이터 | 한윤섭·유재윤 | `data/catalog/`, `data/templates/`, `data-pipeline/` | 후보 8종의 자료 이용조건/표본/센서 대응 검토, 개체 목록과 정답 기준. 100쌍은 검사 목표이며 수집 완료 아님 |
-| PC 실측 인계: 계측 | 최승빈·정회서 | `firmware/firmware.ino` 및 `.cpp/.h` | v0.2.0에서 토양 원시값·온습도·광학·표면온도 USB 응답. 휴대폰 인계는 `docs/ARDUINO_PHONE_HANDOFF.md`. 교정·반응·휴대폰 전원/재연결 시험과 센서 분석은 실제 조건에서 수행 |
+| PC 실측 인계: 계측 | 최승빈·정회서 | `firmware/firmware.ino` 및 `.cpp/.h` | v0.2.0에서 토양 원시값·온습도·광학·표면온도 USB 응답. 휴대폰 인계는 `firmware/docs/ARDUINO_PHONE_HANDOFF.md`. 교정·반응·휴대폰 전원/재연결 시험과 센서 분석은 실제 조건에서 수행 |
 | AI 초기 작업 | 한윤섭·최승빈 | `ml/` RGB loader·전처리·첫 학습 코드 | 실제 채택 자료·분할·이용조건을 기록, 모델+전처리+버전을 서버로 인계. 가짜 점수 금지 |
 
 ## 첫 통합 후 이어갈 단위
 
 - 앱↔서버: 실제 사진 업로드 → 실제 USB 수신값과 동일 검사 ID 저장 → 실제 RGB 모델 결과 화면.
 - 계측↔AI↔데이터: 센서 반복성·보정·결측 검토 → 센서 단독/융합 모델 → 동일 분할 비교.
-- Android 0.3.0: `sensor_profile=extended` 요청·확장 응답 수신·사진 연결·이력/CSV를 구현했다. 기존 내부 테스트 트랙 업데이트 후 실제 휴대폰에서 USB 권한·측정·분리/재연결을 확인한다. [ANDROID_USB](ANDROID_USB.md)의 기기 시험 절차를 따른다.
+- Android 0.3.0: `sensor_profile=extended` 요청·확장 응답 수신·사진 연결·이력/CSV를 구현했다. 기존 내부 테스트 트랙 업데이트 후 실제 휴대폰에서 USB 권한·측정·분리/재연결을 확인한다. [ANDROID_USB](../apps/android/docs/ANDROID_USB.md)의 기기 시험 절차를 따른다.
 - 서버: 인증·소유자 범위·이력·삭제·실패 복구·백업을 만든 뒤 외부 테스트 환경을 결정한다.
 - 독립평가: 학습/개발과 다른 개체·과실·묶음을 준비하고, 고정한 모델의 예측을 저장한 뒤 정답과 대조한다.
 

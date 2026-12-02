@@ -31,7 +31,7 @@ Play의 지원 기기 비교에서 지원이 중단된 기기는 0대였다. 출
 
 기존 `org.visionmachine.agriclinic`의 versionCode 6 / versionName 0.6.0을 2026-11-15 02:20(KST)에 출시했다. 최신 버전 0.6.0 및 ‘내부 테스터에게 제공됨/검토되지 않음’을 Console에서 확인했다. 기존 테스터 구성은 유지했다.
 
-- 새 설치와 0.5.0 업데이트에서 주소·키 입력 없이 HTTPS 주소 조회와 설치별 인증 등록/갱신을 수행한다. [AUTOMATIC_SERVER](AUTOMATIC_SERVER.md)를 따른다.
+- 새 설치와 0.5.0 업데이트에서 주소·키 입력 없이 HTTPS 주소 조회와 설치별 인증 등록/갱신을 수행한다. [AUTOMATIC_SERVER](../../../server/docs/AUTOMATIC_SERVER.md)를 따른다.
 - signed release AAB/APK, debug/계측 APK, lint(오류 0/경고 28), JVM 6건, Python 96건과 계약/HTTP 검사가 통과했다. 업로드 인증서는 기존 0.5.0과 같고 모델 해시도 유지했다.
 - 에뮬레이터의 설정 없는 최초 연결로 실제 4090 CUDA 분석 8장과 매칭 모의 센서 기록 전송을 확인했다. Android 계측 36건 통과/조건부 skip 2건/실패 0이다. 실제 휴대폰 설치 및 재배환경 정확도 검증은 별도다.
 - Play 검토 경고 2건은 가독화 파일 및 네이티브 디버그 기호 누락이며 차단 오류나 지원 기기 감소는 없었다. 반영은 보통 1시간 이내지만 더 걸릴 수 있다.

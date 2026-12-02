@@ -8,7 +8,7 @@ crop_code: cherry_tomato, pepper, cucumber, lettuce, bok_choy, eggplant, basil, 
 `captured_at`와 `sensor_received_at`은 시간대 있는 ISO 8601, 서버 저장은 UTC로 정규화. UNO uptime을 날짜로 해석하지 않는다. 사진·센서 시간 간격의 허용 기준은 측정 절차에서 실험 후 정한다. 앱은 현재 요청과 다른 응답, 이전 boot/연결 세션, 오래된 값을 재사용하지 않는다.
 
 ## USB 규격
-USB CDC serial, 115200/8N1/DTR=true, UTF-8 JSON 한 줄 + LF(JSONL). 줄이 여러 USB read로 나뉘거나 한 read에 여러 줄이 와도 조립한다. 호스트 수신 한도 4096바이트, 보드 요청 한도 LF 전 255바이트다. v0.2.0 기본·광학/표면온도 확장은 [ARDUINO_PHONE_HANDOFF](ARDUINO_PHONE_HANDOFF.md)를 따른다.
+USB CDC serial, 115200/8N1/DTR=true, UTF-8 JSON 한 줄 + LF(JSONL). 줄이 여러 USB read로 나뉘거나 한 read에 여러 줄이 와도 조립한다. 호스트 수신 한도 4096바이트, 보드 요청 한도 LF 전 255바이트다. v0.2.0 기본·광학/표면온도 확장은 [ARDUINO_PHONE_HANDOFF](../firmware/docs/ARDUINO_PHONE_HANDOFF.md)를 따른다.
 
 앱 측정 요청 예:
 ```json

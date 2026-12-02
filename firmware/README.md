@@ -1,6 +1,6 @@
 # 계측·펌웨어 — 최승빈·정회서
 
-UNO R4 Minima 한 대에서 SEN0308 A0 원시값·SEN0334 온습도·SEN0364 광학·SEN0206 표면온도를 읽는다. 현재 펌웨어는 `uno-r4-0.2.0`이다. `firmware.ino`는 Arduino 시작 파일이며 실제 `setup()`·`loop()`는 `visionmachine.ino.cpp`에 있다. Arduino IDE에서는 `firmware/firmware.ino`를 연다. 휴대폰에 인계할 요청·응답·단위·시험 범위는 [ARDUINO_PHONE_HANDOFF](../docs/ARDUINO_PHONE_HANDOFF.md)를 따른다.
+UNO R4 Minima 한 대에서 SEN0308 A0 원시값·SEN0334 온습도·SEN0364 광학·SEN0206 표면온도를 읽는다. 현재 펌웨어는 `uno-r4-0.2.0`이다. `firmware.ino`는 Arduino 시작 파일이며 실제 `setup()`·`loop()`는 `visionmachine.ino.cpp`에 있다. Arduino IDE에서는 `firmware/firmware.ino`를 연다. 휴대폰에 인계할 요청·응답·단위·시험 범위는 [ARDUINO_PHONE_HANDOFF](docs/ARDUINO_PHONE_HANDOFF.md)를 따른다.
 
 ```text
 firmware/
@@ -13,8 +13,12 @@ firmware/
   OpticalReader.h/.cpp    광학 설정 확인·SMUX 순차 노출·읽기/대기 오류 검사
   SensorMath.h/.cpp       SMBus PEC·표면온도 원시값 변환
   Measure-UsbSensors.ps1  PC USB 기본/확장 실측 확인
-calibration/              교정 절차/허용된 예제 코드
+  docs/                   배선·조립·장착·휴대폰 인계 규격
+    assets/               배선도·치수도·조립 그림
+  third_party/            센서 라이브러리 라이선스
 ```
+
+[배선도](docs/HARDWARE.md) · [조립 순서](docs/HARDWARE_ASSEMBLY_GUIDE.md) · [장착 치수](docs/HARDWARE_FIT_CHECK.md) · [교정 기록 양식](../data/templates/calibration.csv) · [v0.1 설계 기록](docs/uno_r4_visionmachine_v0_1.md)
 
 ## PC에서 빌드·업로드
 
@@ -56,6 +60,6 @@ GCC/Clang이 있는 환경 또는 MSVC Developer Command Prompt에서 저장소 
 
 포트·권한·USB CDC 지원 라이브러리는 실제 기기로 시험한다. 숫자가 나온 것만으로 완료하지 않고 교정·반복성·분리/재연결·전원 변동·단위·오래된 측정 방지를 기록한다.
 
-광학 확장은 기본 `readings`를 바꾸지 않고 명시적으로 요청한 `extensions`에 추가한다. 게인·적분시간·주변광·LED off·원시 채널·포화 상태를 보존한다. 기본+추가 센서의 실제 배선은 [HARDWARE](../docs/HARDWARE.md)를 따른다. LN-3 등 추가 광원을 필수 구매로 되돌리지 않는다. 납땜/센서 회로 제작 없음.
+광학 확장은 기본 `readings`를 바꾸지 않고 명시적으로 요청한 `extensions`에 추가한다. 게인·적분시간·주변광·LED off·원시 채널·포화 상태를 보존한다. 기본+추가 센서의 실제 배선은 [HARDWARE](docs/HARDWARE.md)를 따른다. LN-3 등 추가 광원을 필수 구매로 되돌리지 않는다. 납땜/센서 회로 제작 없음.
 
 `python firmware/simulate_packet.py`는 **모의 JSONL 출력만** 한다. serial 장치나 실측 완료를 의미하지 않는다. 앱/서버의 mock 파서 시험에만 사용한다.

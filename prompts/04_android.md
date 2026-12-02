@@ -2,7 +2,7 @@
 
 # Android 첫 구현: 촬영·원본 저장 APK
 
-담당: 이봉헌·유재윤. apps/android/README.md, docs/API.md, docs/DATA_PROTOCOL.md를 읽는다.
+담당: 이봉헌·유재윤. apps/android/README.md, server/docs/API.md, contracts/DATA_PROTOCOL.md를 읽는다.
 - apps/android의 기존 상태 및 SDK·JDK·AGP/Gradle 호환성을 확인한다. 없다면 호환되는 Kotlin/Compose 프로젝트를 생성하고 버전·Gradle wrapper를 기록한다. 설치되지 않은 도구로 빌드 성공했다고 하지 않는다.
 - 기존 카메라 앱을 호출하고 TakePicture/output URI로 원본을 앱 저장공간에 저장한다. 취소·Activity 복귀·프로세스 복원·URI 권한을 처리한다. thumbnail 저장으로 대체하지 않는다.
 - 새 inspection_id와 subject_id/crop_code를 연결하는 저장 모델, 촬영 화면과 이력의 기초를 만든다. 서버/센서 준비 전에도 실제 촬영과 저장은 동작해야 한다.

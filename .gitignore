@@ -55,15 +55,15 @@ apps/android/app/src/androidTest/assets/private/
 !tests/fixtures/synthetic/**/*.jpeg
 !tests/fixtures/synthetic/**/*.png
 # Reviewed documentation diagram, generated from the neighboring SVG source.
-!docs/assets/hardware-wiring.png
-!docs/assets/hardware-01-overall.png
-!docs/assets/hardware-02-pin-map.png
-!docs/assets/hardware-03-physical-placement.png
-!docs/assets/hardware-04-assembly-order.png
-!docs/assets/hardware-05-concept.png
-!docs/assets/hardware-06-handheld-concept.png
-!docs/assets/hardware-07-handheld-workflow.png
-!docs/assets/hardware-fit-check.png
+!firmware/docs/assets/hardware-wiring.png
+!firmware/docs/assets/hardware-01-overall.png
+!firmware/docs/assets/hardware-02-pin-map.png
+!firmware/docs/assets/hardware-03-physical-placement.png
+!firmware/docs/assets/hardware-04-assembly-order.png
+!firmware/docs/assets/hardware-05-concept.png
+!firmware/docs/assets/hardware-06-handheld-concept.png
+!firmware/docs/assets/hardware-07-handheld-workflow.png
+!firmware/docs/assets/hardware-fit-check.png
 # Python
 .venv/
 venv/

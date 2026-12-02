@@ -1,14 +1,14 @@
 # Android 앱 — 이봉헌·유재윤
 
-현재 Play 내부 테스트 배포는 [UI 개선 0.6.1(versionCode 7)](../../docs/ANDROID_UI.md)이다. 촬영·사진 추가, 사진별 결과, USB 센서, 분석 기록의 화면을 정리했다. 자동 서버 연결·기존 저장 데이터·모델과 점수 계산은 유지한다.
+촬영한 사진에 USB 센서 기록을 연결하고 RGB 분석 결과와 이력을 확인하는 앱이다. 0.7.0의 작물별 증상 안내와 버전별 배포 기록을 확인할 수 있다. [화면 안내](docs/ANDROID_UI.md) · [Play 내부 테스트](docs/PLAY_INTERNAL_TEST.md)
 
-패키지는 `org.visionmachine.agriclinic`이다. 0.6.1을 2026-11-15 18:05(KST)에 기존 트랙의 업데이트로 출시했고 ‘내부 테스터에게 제공됨’을 확인했다. 설치·업데이트 후 앱을 열면 [4090 자동 연결](../../docs/AUTOMATIC_SERVER.md)을 수행하며 주소·API 키 입력이나 휴대폰 Tailscale 설치가 필요 없다.
+패키지는 `org.visionmachine.agriclinic`이다. 0.6.1을 2026-11-15 18:05(KST)에 기존 트랙의 업데이트로 출시했고 ‘내부 테스터에게 제공됨’을 확인했다. 설치·업데이트 후 앱을 열면 [4090 자동 연결](../../server/docs/AUTOMATIC_SERVER.md)을 수행하며 주소·API 키 입력이나 휴대폰 Tailscale 설치가 필요 없다.
 
-설치별 인증은 자동 등록·암호화 보관·갱신한다. 분석 버튼을 누르면 사진과 연결 센서 기록을 서버로 보내며, 서버 장애를 로컬 점수로 자동 대체하지 않는다. 사용자가 ‘기기에서 분석하기’를 선택하면 로컬 모델로 전환한다. 점수 정의는 [ANDROID_PHOTO_SENSOR_INDEX](../../docs/ANDROID_PHOTO_SENSOR_INDEX.md), 실제 출시 상태는 [PLAY_INTERNAL_TEST](../../docs/PLAY_INTERNAL_TEST.md)를 따른다.
+설치별 인증은 자동 등록·암호화 보관·갱신한다. 분석 버튼을 누르면 사진과 연결 센서 기록을 서버로 보내며, 서버 장애를 로컬 점수로 자동 대체하지 않는다. 사용자가 ‘기기에서 분석하기’를 선택하면 로컬 모델로 전환한다. 점수 정의는 [ANDROID_PHOTO_SENSOR_INDEX](docs/ANDROID_PHOTO_SENSOR_INDEX.md), 실제 출시 상태는 [PLAY_INTERNAL_TEST](docs/PLAY_INTERNAL_TEST.md)를 따른다.
 
-- 런처 `AnalysisActivity`: 실제 ONNX RGB 모델의 개별/최대 8장 일괄 분석, 사진 변경 시 현재 결과 초기화, 200건 이력·CSV. 모델 자산 준비·제한·전처리 검사는 [ANDROID_RGB](../../docs/ANDROID_RGB.md).
+- 런처 `AnalysisActivity`: 실제 ONNX RGB 모델의 개별/최대 8장 일괄 분석, 사진 변경 시 현재 결과 초기화, 200건 이력·CSV. 모델 자산 준비·제한·전처리 검사는 [ANDROID_RGB](docs/ANDROID_RGB.md).
 - `MainActivity`: 기존 카메라 앱으로 원본 JPEG 촬영, 검사·개체·묶음·작물 코드·사진 URI 저장, 취소 시 빈 파일 정리, 중단된 촬영 복구. 사진별 센서 측정으로 이동한다.
-- `SensorActivity`: UNO R4 Minima USB 권한·CDC 연결, 토양/온습도/광학/표면온도 확장 요청·응답, 촬영 사진 연결, 최근 20건 표시/200건 보관·CSV, 연결·계측 오류 처리. 사용법·시험 범위는 [ANDROID_USB](../../docs/ANDROID_USB.md), 펌웨어 규격은 [ARDUINO_PHONE_HANDOFF](../../docs/ARDUINO_PHONE_HANDOFF.md).
+- `SensorActivity`: UNO R4 Minima USB 권한·CDC 연결, 토양/온습도/광학/표면온도 확장 요청·응답, 촬영 사진 연결, 최근 20건 표시/200건 보관·CSV, 연결·계측 오류 처리. 사용법·시험 범위는 [ANDROID_USB](docs/ANDROID_USB.md), 펌웨어 규격은 [ARDUINO_PHONE_HANDOFF](../../firmware/docs/ARDUINO_PHONE_HANDOFF.md).
 - 실제 휴대폰의 USB 호스트 전원·권한·분리/재연결 성공은 에뮬레이터나 저장 응답 재생과 구분한다. 토양을 보정 수분 %로 표시하지 않는다. 종합 지수는 사용자가 선택한 가중평균이며 학습된 RGB/센서 융합 진단으로 표시하지 않는다.
 
 ## 빌드와 시험
@@ -49,4 +49,4 @@ Play Store나 16KB 페이지 호환성 검사는 `$serial = .\tools\Start-TestEm
 
 0.6.1의 Play 내부 테스트 제공 상태를 확인했다. 서버의 자동 등록·GPU 분석 성공은 이전 0.6.0 검증 기록이며, 실제 물리 휴대폰에서의 설치와 분석 왕복은 아직 별도 확인이 필요하다.
 
-wrapper JAR/properties·빌드 설정·소스·합성 fixture만 커밋한다. `local.properties`, APK/AAB, 서명키, 암호, 실제 사진·패킷, 모델 가중치는 Git에서 제외한다. Play 앱 업데이트용 AAB 서명·업로드 절차는 [PLAY_INTERNAL_TEST](../../docs/PLAY_INTERNAL_TEST.md)에 있다.
+wrapper JAR/properties·빌드 설정·소스·합성 fixture만 커밋한다. `local.properties`, APK/AAB, 서명키, 암호, 실제 사진·패킷, 모델 가중치는 Git에서 제외한다. Play 앱 업데이트용 AAB 서명·업로드 절차는 [PLAY_INTERNAL_TEST](docs/PLAY_INTERNAL_TEST.md)에 있다.

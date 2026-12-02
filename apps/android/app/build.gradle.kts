@@ -81,7 +81,7 @@ dependencies {
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     doFirst {
         check(file("src/main/assets/vision_rgb_cseed42.onnx").exists()) {
-            "Verified local RGB model asset is required for a release. See docs/ANDROID_RGB.md."
+            "Verified local RGB model asset is required for a release. See apps/android/docs/ANDROID_RGB.md."
         }
     }
 }

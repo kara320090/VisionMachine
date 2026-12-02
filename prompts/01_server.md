@@ -2,7 +2,7 @@
 
 # 서버 첫 구현: 실제 사진 업로드·저장
 
-담당: 정회서·이봉헌. server/README.md, docs/API.md, docs/DATA_PROTOCOL.md와 공통 모델을 읽는다.
+담당: 정회서·이봉헌. server/README.md, server/docs/API.md, contracts/DATA_PROTOCOL.md와 공통 모델을 읽는다.
 이번 범위는 POST /v1/inspections 및 GET /v1/inspections/{id}의 로컬 실제 저장이다.
 - multipart photo + metadata JSON 문자열을 받는다. python-multipart/이미지 디코더를 의존성에 추가하고 호환 버전을 잠근다.
 - 공통 계약 검증, JPEG/PNG 디코딩·크기/픽셀 상한, 실제 SHA-256 대조. 파일명으로 경로를 만들지 않는다.

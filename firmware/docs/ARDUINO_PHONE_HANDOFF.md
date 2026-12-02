@@ -1,6 +1,6 @@
 # UNO R4 휴대폰 연결 인계 — 펌웨어 v0.2.0
 
-2026-11-13 현재 조립된 보드에서 PC USB로 확인한 아두이노 쪽 규격이다. 이 규격을 사용하는 Android 0.3.0의 구현·시험·휴대폰 연결 방법은 [ANDROID_USB](ANDROID_USB.md)에 있다.
+2026-11-13 현재 조립된 보드에서 PC USB로 확인한 아두이노 쪽 규격이다. 이 규격을 사용하는 Android 0.3.0의 구현·시험·휴대폰 연결 방법은 [ANDROID_USB](../../apps/android/docs/ANDROID_USB.md)에 있다.
 
 ## 연결과 요청
 

@@ -2,7 +2,7 @@
 
 # 계측 첫 구현: 실측 USB 패킷
 
-담당: 최승빈·정회서. firmware/README.md, docs/DATA_PROTOCOL.md와 sensor schema를 읽는다.
+담당: 최승빈·정회서. firmware/README.md, contracts/DATA_PROTOCOL.md와 sensor schema를 읽는다.
 - UNO R4 Minima 한 대, DFR0265, SEN0308 A0, SEN0334 I2C의 실제 구성·전압·추가 GND·완성 케이블·core/라이브러리 버전을 확인한다. 납땜·전선 접합을 기본 작업으로 만들지 않는다.
 - 센서 읽기, 보정, USB 요청/응답을 분리한 Arduino C++ 스케치를 생성한다. 실제 ADC 해상도를 선언하고 원시값을 보존한다. 교정계수·온습도·모의 수치를 실측처럼 넣지 않는다.
 - JSONL 측정 요청의 request_id를 응답에 반환한다. boot/sequence/uptime/firmware/mode/calibration/errors를 기록하고 오류는 null로 표현한다. debug 텍스트를 프로토콜에 섞지 않는다.

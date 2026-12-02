@@ -25,7 +25,7 @@
 - 센서 일부 실패의 `null`·오류와 광학 포화 경고를 보존한다. 결측을 0으로 바꾸지 않는다. `mode=mock`은 **모의 시험자료**로 표시한다.
 - 토양은 ADC 원시값이며 교정된 수분 %가 아니다. 광학은 두 순차 노출의 12개 원시 채널과 측정조건이다. 표면온도와 MLX 자체 온도를 구분하며 PEC·원시값·방사율 일관성을 검사한다. 계측 오류를 작물 질병으로 해석하지 않는다.
 
-세부 규격 원본은 `packages/contracts/src/vm_contracts/models.py`, 펌웨어 인계는 [ARDUINO_PHONE_HANDOFF](ARDUINO_PHONE_HANDOFF.md)다.
+세부 규격 원본은 `packages/contracts/src/vm_contracts/models.py`, 펌웨어 인계는 [ARDUINO_PHONE_HANDOFF](../../../firmware/docs/ARDUINO_PHONE_HANDOFF.md)다.
 
 ## 코드 위치
 

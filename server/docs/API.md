@@ -1,4 +1,6 @@
-# HTTP API: 구현된 것과 다음 설계
+# 로컬 개발 HTTP API와 후속 설계
+
+이 문서는 `/v1/` 개발 API를 다룬다. Android 기본 모드에서 사용하는 `/api/v1/inspections`의 사진 분석과 설치별 등록은 별도 문서에 있다. [GPU 분석 API](SERVER_GPU.md) · [기기 등록과 자동 연결](AUTOMATIC_SERVER.md) · [전체 OpenAPI](../../contracts/openapi.json)
 
 ## 현재 실제 구현
 | method/path | 기능 |

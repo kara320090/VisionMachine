@@ -2,6 +2,8 @@
 
 이 저장소 루트가 작업 위치다. 기존 clone이 있으면 그 폴더를 사용하며 다시 중첩 clone하거나 ZIP을 덮어쓰지 않는다.
 
+[파트별 코드와 연결 구조](docs/ARCHITECTURE.md) · [데이터와 양식](data/README.md) · [RGB 모델 실험 기록](ml/README.md)
+
 ## 다른 PC에서 시작
 
 ```powershell

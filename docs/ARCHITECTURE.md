@@ -1,64 +1,38 @@
-# 파일 위치와 연결 구조
+# 아키텍처와 데이터 흐름
 
-```text
-VisionMachine/
-  .agents/rules/          Antigravity 프로젝트 규칙
-  .github/               CI와 PR 양식
-  prompts/               처음/파트별/통합/커밋 검토 프롬프트
-  docs/                  합의·구조·역할·일정·검증 문서
-  contracts/
-    openapi.json         실제 구현 API에서 생성, 예정 API는 API.md에 별도 기록
-    schemas/             Python 계약에서 생성한 JSON Schema
-    examples/            합성 JSON 예제(실측 아님)
-  packages/contracts/src/vm_contracts/
-    models.py            계약의 원본: 검사·센서·분석결과
-  server/
-    src/vm_server/        HTTP API, 서비스, 저장소 구현 위치
-      settings.py        로컬 저장 경로, 파일 생성 없는 설정 로딩
-      database.py        명시적·트랜잭션 방식 SQLite 초기화
-      migrations/        설치 패키지에도 포함하는 SQL 원본
-      __main__.py        python -m vm_server init-db
-    migrations/          SQL 원본 위치와 버전 변경 안내
-  apps/android/          Android 앱 생성 위치와 기능별 설계
-  firmware/              UNO R4 실측 펌웨어 생성 위치와 시험 절차
-  data-pipeline/src/vm_data/
-    validate_manifest.py 자료 명세·그룹 누수 검사
-  data/
-    catalog/             공개자료 조사표(공개 가능한 정보)
-    examples/            합성 메타데이터만
-    templates/           자체 수집·라벨·교정 표 머리글
-    raw/                 원본 사진·센서 로그(로컬 생성, Git 제외)
-    interim/             정제 중간물(Git 제외)
-    processed/           학습 입력(Git 제외)
-    private/             정답·현장 정보(Git 제외)
-    splits/private/      실제 train/val/test 파일(Git 제외)
-  ml/src/vm_ml/           모델 인터페이스·학습·평가 코드 위치
-  ml/configs/            재현 가능한 학습 설정(대상 확정 후 값 입력)
-  ml/model_cards/        검증 범위·한계·모델 사용법
-  scripts/               계약 재생성·로컬 검사
-    check.py             실행 가능한 기반 전체 검사
-    smoke_server.py      임시 localhost 서버 HTTP 검증·종료
-  tests/                 공통 계약·데이터 누수·API 시험
-  storage/               실 DB·업로드 사진(로컬 생성, Git 제외)
-  artifacts/             APK·모델·평가 상세 산출물(Git 제외)
-```
+## 사진 한 장을 분석하는 경로
 
-빈 폴더를 만드는 대신 각 파트 README에 앞으로 만들 구체적 파일을 정의했다. 존재하지 않는 APK·모델·업로드 API를 만들어졌다고 표시하지 않는다.
-
-SQLite 초기화는 CLI에서 실제 실행되며 기존 v1 DB는 보존한다. 현재 HTTP app은 아직 DB·사진 저장을 호출하지 않는다. 아래 그림은 합의한 최종 데이터 흐름이다.
+Android 앱은 촬영하거나 선택한 사진에 같은 사진·작물의 센서 기록이 있으면 함께 보낸다. 서버는 RGB 사진을 분석하고 원본과 검사 결과를 저장한다. 앱에서 결과를 다시 열면 사진별 판정과 당시 연결한 센서값을 함께 볼 수 있다.
 
 ```mermaid
 flowchart LR
-  S[UNO R4 + 센서] -->|USB JSONL| A[Android]
-  C[휴대폰 카메라 앱] -->|원본 사진 URI| A
-  A -->|HTTPS 사진 + 검사 메타데이터| API[FastAPI]
-  API --> DB[(검사 DB)]
-  API --> O[비공개 사진 저장소]
-  API --> M[AI 추론 인터페이스]
-  M -->|상태·근거·모델 버전| API
-  API --> A
+  CAMERA["카메라·갤러리"] -->|사진| APP["Android 앱"]
+  BOARD["UNO R4와 센서"] -->|USB JSONL| APP
+  APP -->|사진과 검사 정보| API["FastAPI"]
+  API -->|RGB 사진| MODEL["ONNX · CUDA"]
+  MODEL -->|정상·이상 확률| API
+  API -->|검사 결과| DB[("SQLite")]
+  API -->|원본과 메타데이터| FILES["비공개 파일 저장소"]
+  API -->|분석 결과| APP
 ```
 
-계약을 변경하면 Python 원본·JSON Schema·예제·Android DTO·펌웨어 패킷·관련 테스트를 함께 갱신한다. 서버만 임의로 필드명을 바꾸지 않는다. 본 패키지는 v0.1.0 검토안이다.
+- **서버 분석**은 앱의 기본 경로다. `/api/v1/inspections`가 사진과 연결된 센서 기록을 받고, RGB 모델에는 사진만 전달한다. 센서 지수와 종합 지수는 앱의 계산 규칙을 따른다. [GPU 서버](../server/docs/SERVER_GPU.md) · [센서·종합 지수](../apps/android/docs/ANDROID_PHOTO_SENSOR_INDEX.md)
+- **기기 내 분석**은 앱에서 직접 선택할 수 있다. Android가 로컬 ONNX로 RGB 결과를 계산한다. [Android RGB](../apps/android/docs/ANDROID_RGB.md)
+- **로컬 개발 API**인 `/v1/inspections`도 사진 업로드와 조회를 지원하며 분석 상태로 `pending_model`을 반환한다. 이 경로는 자체 DB와 업로드 폴더를 사용한다. [개발 API](../server/docs/API.md) · [데이터 위치표](../data/README.md)
 
-원본 사진은 앱 내부 저장소→서버 비공개 파일 저장소로 이동한다. 데이터 파트는 허가된 스냅샷을 추출하여 별도 정제·분할한다. 서비스 DB와 학습 데이터셋을 같은 파일로 취급하지 않는다. 사진 삭제/보존/학습 사용은 별도 정책이 필요하다.
+## 파트별 구현과 자료
+
+| 파트 | 먼저 볼 코드 | 함께 보는 자료 |
+|---|---|---|
+| 센서·펌웨어 | [Arduino 스케치](../firmware/firmware.ino) · [측정 루프](../firmware/visionmachine.ino.cpp) | [배선·조립도](../firmware/docs/HARDWARE.md) · [휴대폰에 보내는 패킷](../firmware/docs/ARDUINO_PHONE_HANDOFF.md) |
+| Android 앱 | [시작 화면](../apps/android/app/src/main/java/org/visionmachine/agriclinic/AnalysisActivity.kt) · [USB 통신](../apps/android/app/src/main/java/org/visionmachine/agriclinic/usb/) | [앱 화면](../apps/android/docs/ANDROID_UI.md) · [서버 주소 설정 파일](../config/android-server.json) |
+| 서버·저장 | [FastAPI 진입점](../server/src/vm_server/main.py) · [RGB 업로드·조회](../server/src/vm_server/rgb_inspections.py) · [추론 엔진](../server/src/vm_server/rgb_engine.py) | [서버 실행](../server/docs/SERVER_GPU.md) · [기기 자동 연결](../server/docs/AUTOMATIC_SERVER.md) |
+| 공통 입출력 | [Python 계약 원본](../packages/contracts/src/vm_contracts/models.py) | [사진·센서 단위와 필드](../contracts/DATA_PROTOCOL.md) · [JSON Schema](../contracts/schemas/) · [OpenAPI](../contracts/openapi.json) |
+| 데이터 수집·검증 | [CSV 명세·그룹 간 분할 누수 검사](../data-pipeline/src/vm_data/validate_manifest.py) | [수집부터 독립평가까지 쓰는 양식](../data/templates/) · [합성 예제](../data/examples/manifest.synthetic.csv) |
+| AI 학습·평가 | [EfficientNet-B0 학습](../ComputerVision-ai/code/train.py) · [평가](../ComputerVision-ai/code/evaluate.py) · [개발용 추론 인터페이스](../ml/src/vm_ml/interface.py) | [조건·시드별 모델과 결과](../ml/README.md) · [서버·앱용 ONNX 변환 기록](../server/models/export-provenance.json) |
+
+## 공통 작업
+
+- **계약을 바꿀 때**는 Python 원본을 수정하고 스키마와 OpenAPI를 재생성한다. 변경한 필드를 읽거나 쓰는 앱·펌웨어, 합성 예제와 테스트도 함께 확인한다. [계약 안내](../contracts/README.md) · [생성·검증 스크립트](../scripts/)
+- **검사 사진을 연구에 사용할 때**는 학습 사용이 허용된 자료를 선별하고 원본·라벨·분할을 별도로 기록한다. [데이터 위치와 보관 범위](../data/README.md) · [저장·공유 정책](PRIVACY_STORAGE.md)
+- **구현·검증 범위**는 날짜순으로 확인할 수 있다. 코드 변경에 대한 공통 검사는 저장소 루트의 `python scripts/check.py`로 실행한다. [구현 현황](STATUS.md) · [검증 스크립트](../scripts/check.py) · [테스트](../tests/)

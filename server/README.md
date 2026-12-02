@@ -1,6 +1,6 @@
 # 서버 파트 — 정회서·이봉헌
 
-2026-11-14 추가한 인증 RGB GPU API(`/api/v1/inspections`)·설치·센서 스냅샷 규격은 [SERVER_GPU](../docs/SERVER_GPU.md)를 따른다. 아래 내용은 보존한 기존 로컬 `/v1/inspections` 개발 API 설명이다. 새 RGB API는 승인된 ONNX가 없으면 503이며 임의 진단을 만들지 않는다.
+2026-11-14 추가한 인증 RGB GPU API(`/api/v1/inspections`)·설치·센서 스냅샷 규격은 [SERVER_GPU](docs/SERVER_GPU.md)를 따른다. 아래 내용은 보존한 기존 로컬 `/v1/inspections` 개발 API 설명이다. 새 RGB API는 승인된 ONNX가 없으면 503이며 임의 진단을 만들지 않는다.
 
 현재 main.py는 상태/지원범위/메타데이터 검증과 로컬 전용 사진 업로드·단건 조회를 제공한다. JPEG/PNG 바이트·해시·디코딩·크기·픽셀 수를 확인하고 SQLite 메타데이터와 비공개 파일을 저장한다. 실제 추론·인증·외부 접속은 없다.
 
