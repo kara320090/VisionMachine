@@ -11,7 +11,7 @@
 | POST /v1/inspections | 로컬 전용 multipart `photo` + `metadata` JSON 문자열. 실제 JPEG/PNG 검사·저장; 첫 요청 201, 동일 재시도 200, ID 충돌 409 |
 | GET /v1/inspections/{inspection_id} | 로컬 SQLite에서 메타데이터·pending_model 결과 단건 조회. 사진 바이트는 반환하지 않음 |
 
-로컬 전용이며 인증 미구현. 업로드·조회는 loopback 클라이언트만 허용하고 `uvicorn --host 127.0.0.1`로 실행한다. 공개 서버나 다사용자 서비스에 연결하기 전에는 인증·HTTPS·소유자 범위가 필요하다.
+로컬 개발 모드는 `uvicorn --host 127.0.0.1`로 실행하며 업로드·조회는 loopback 클라이언트에 한정한다. 설치별 등록을 활성화한 서버는 기존 `/v1/` 경로에도 관리자 인증을 적용한다. [자동 연결 환경의 접근 범위](AUTOMATIC_SERVER.md)
 
 현재 구현의 OpenAPI는 `contracts/openapi.json`에 있으며 `python scripts/export_openapi.py`로 재생성한다. `python -m vm_server init-db`는 로컬 DB 초기화 도구다. 업로드 경로도 처음 사용할 때 저장소를 초기화한다. 사진은 `VM_STORAGE_DIR/uploads` 아래에 서버 생성 이름으로 저장하며 응답에 경로를 싣지 않는다.
 
@@ -30,6 +30,6 @@
 
 수동 검증 오류는 `detail.request_id`와 `detail.code`에 INVALID_METADATA/INVALID_IMAGE/HASH_MISMATCH/ID_CONFLICT/LOCAL_ONLY/STORAGE_UNAVAILABLE 등을 반환한다. 파일 경로·토큰·stack trace를 반환하지 않는다. FastAPI의 기본 422와 제품 오류 envelope의 통일은 후속 작업이다.
 
-인증은 다사용자 외부 테스트 전에 구현한다. 초기 로컬 개발을 위해 APK 안에 영구 공용 API 키를 넣지 않는다. 앱·서버 연결은 HTTPS, 권한은 서버에서 검증한다. OpenAPI는 구현 코드에서 생성하고 예정 API를 구현된 것처럼 광고하지 않는다.
+배포 앱은 HTTPS 연결과 설치별 인증을 사용한다. 구현된 경로는 FastAPI 앱에서 생성한 [OpenAPI](../../contracts/openapi.json)로 확인할 수 있다.
 
 참고: https://fastapi.tiangolo.com/tutorial/request-files/

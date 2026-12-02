@@ -1,5 +1,11 @@
 # 현재 구현 상태
 
+## 2026-12-02 개발 인계와 문서 검증
+
+다음 공동 시험은 실휴대폰 촬영·USB 실측·서버 분석·결과 이력 확인이다. 시험 순서와 이미 확인한 환경을 인계표에 기록했다. 수집 후보와 앱·모델의 작물별 범위, 연구용 체크포인트 9개의 공개 기준을 정리했다. [개발 인계](NEXT_STEPS.md) · [작물별 지원 범위](../data/DATASET_REVIEW.md#작물별-지원-범위) · [모델 보관 기준](GIT_COMMITS.md)
+
+GitHub Actions의 Linux 검증에 프로젝트 Markdown 상대 링크 검사를 추가했다. [로컬 재현 방법](VALIDATION.md#문서-링크-검사)
+
 ## 2026-11-27 Android 0.7.0
 
 사진 결과와 기록 상세에 8종 작물의 증상별 원인 후보, 재배 현장 확인 방법, 대처법과 근거 자료를 추가했다. 연결된 센서의 기준 이탈은 온도·습도·토양·광학·표면 온도차별로 해석한다. 사용 흐름은 [Android 화면 안내](../apps/android/docs/ANDROID_UI.md), Google Play 배포 이력은 [내부 테스트](../apps/android/docs/PLAY_INTERNAL_TEST.md)를 따른다.

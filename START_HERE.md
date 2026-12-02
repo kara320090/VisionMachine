@@ -24,6 +24,8 @@ Python 3.12를 사용한다. Linux/macOS에서는 `.venv/bin/python`을 사용�
 
 Antigravity에서 저장소 루트를 연다. `.agents/rules/visionmachine.md`를 명시적으로 읽게 하므로 IDE 자동 규칙 인식에만 의존하지 않는다. `prompts/`는 일반 Markdown 지시문이다.
 
+아래 파트별 프롬프트에는 초기 구현 과제가 담겨 있다. 작업을 이어갈 때는 [현재 인계표](docs/NEXT_STEPS.md)에서 해당 파트의 완료 범위와 다음 검증 항목을 먼저 확인한다.
+
 | 작업 | 프롬프트 |
 |---|---|
 | 최초 점검 | [00_bootstrap](prompts/00_bootstrap.md) |

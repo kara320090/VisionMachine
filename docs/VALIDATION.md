@@ -1,4 +1,17 @@
-# 시작 패키지 검증 기록
+# 검증 방법과 이력
+
+## 문서 링크 검사
+
+GitHub Actions의 Linux 작업에서 lychee 0.24.2로 프로젝트 Markdown의 파일·폴더·이미지와 제목 링크를 검사한다. 링크 대상은 체크아웃한 저장소에서 확인한다. 같은 검사를 로컬에서 실행하려면 lychee를 설치하고 저장소 루트의 Bash에서 실행한다. [CI 설정](../.github/workflows/python.yml)
+
+```bash
+git -c core.quotepath=false ls-files -- '*.md' ':(exclude)ComputerVision-ai/**' |
+  lychee --offline --include-fragments=anchor-only --root-dir . --files-from -
+```
+
+파일 목록은 검사할 문서를 정한다. 프로젝트 문서에서 `ComputerVision-ai/`를 가리키는 링크도 검사한다. 연구 아카이브 자체의 파일·모델 해시와 HTML·README 링크는 전용 검증기로 확인한다. [아카이브 검증 방법](../ComputerVision-ai/README.md#무결성과-재현)
+
+## 시작 패키지 검증 기록
 
 검증일: 2026-09-19. Windows, Python 3.12.14, 저장소 안의 .venv(Python 3.12.14)를 새로 만들고 잠금 의존성과 로컬 패키지를 설치하여 다시 실행했다. 정확한 라이브러리 버전은 `requirements.lock.txt`에 기록했다.
 
@@ -25,8 +38,11 @@
 
 두 경고는 Starlette TestClient의 httpx 사용과 anyio BlockingPortal alias에 관한 향후 변경 안내다. 테스트는 통과했으며 경고를 숨기지 않았다. 의존성을 변경할 때 호환성을 다시 확인한다.
 
-## 아직 검증하지 않은 것
+### 2026-09-19 당시 미검증 항목
+
 카메라/USB 실휴대폰 시험, 실센서 보정·펌웨어 업로드, 사용자 인증·HTTPS·외부 배포, 실제 데이터 수집·학습·AI 성능, Play Console 등록/심사. Android 빌드와 사진 저장 서버는 아래 2026-09-28 추가 검증을 따른다.
+
+## 이후 검증 기록
 
 원격 검증: 첫 커밋 `6b327f8`의 [GitHub Actions](https://github.com/kara320090/VisionMachine/actions/runs/35430048327) 통과. 서버 기반 추가 커밋 `e6888ee`는 [Windows/Linux 두 환경](https://github.com/kara320090/VisionMachine/actions/runs/35430338096)에서 같은 `scripts/check.py` 실행에 성공했다. 최신 커밋의 실행 결과는 Actions에서 구분해 확인한다.
 

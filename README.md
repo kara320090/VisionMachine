@@ -4,7 +4,7 @@
 
 ## 파트별 폴더
 
-[시스템 구성과 데이터 흐름](docs/ARCHITECTURE.md) · [데이터 위치표](data/README.md) · [개발 환경 설정](START_HERE.md) · [GitHub 저장소](https://github.com/kara320090/VisionMachine)
+[시스템 구성과 데이터 흐름](docs/ARCHITECTURE.md) · [현재 인계와 실휴대폰 시험](docs/NEXT_STEPS.md) · [데이터 위치표](data/README.md) · [개발 환경 설정](START_HERE.md) · [GitHub 저장소](https://github.com/kara320090/VisionMachine)
 
 | 파트 | 코드·작업 폴더 | 자료를 찾을 때 | 담당 |
 |---|---|---|---|
@@ -33,7 +33,9 @@ Android 0.6.0은 2026-11-15 02:20(KST)에 기존 Play 내부 테스트 앱의 �
 
 먼저 [START_HERE.md](START_HERE.md), 이후 [구조](docs/ARCHITECTURE.md), [커밋 기준](docs/GIT_COMMITS.md)을 읽는다. 개발은 각자의 로컬 clone에서 `main`으로 진행한다. 검증한 단위마다 commit·push하며, 선행 push가 있으면 내 커밋과 원격 변경을 병합·재검증하여 `origin/main`에 올린다.
 
-각 파트의 첫 구현 단위와 인계 조건은 [NEXT_STEPS](docs/NEXT_STEPS.md)에 있다. 폴더별 README는 앞으로 만들 파일과 실제 구현을 구분한다. 공개 정상·병해 이미지 후보와 내려받기 방법은 [DATASET_REVIEW](data/DATASET_REVIEW.md), 센서 전기 구성은 [HARDWARE](firmware/docs/HARDWARE.md), 실제 제품 치수와 장착 통과 조건은 [HARDWARE_FIT_CHECK](firmware/docs/HARDWARE_FIT_CHECK.md), 공구 없는 조립 순서는 [HARDWARE_ASSEMBLY_GUIDE](firmware/docs/HARDWARE_ASSEMBLY_GUIDE.md), 2026-10-07 전자부품 통합 구매안과 AI 구매 제외 후 미배정액은 [PURCHASE_PLAN](docs/PURCHASE_PLAN.md)에서 확인한다. 이전 구매 의사결정 PDF는 2026-09-20 당시 비교 기록이며 최신 예산으로 사용하지 않는다.
+촬영·수집을 준비할 때는 해당 작물의 USB 센서 기록과 RGB 분석 지원 여부를 먼저 확인한다. [작물별 지원 범위](data/DATASET_REVIEW.md#작물별-지원-범위) · [공개 이미지 자료와 내려받기](data/DATASET_REVIEW.md)
+
+센서 조립에는 배선, 장착 치수, 조립 순서 자료를 사용한다. 2026-10-07 구매안에 전자부품 통합 견적과 AI 구매 제외 후 미배정액을 기록했다. 이전 구매 의사결정 PDF는 2026-09-20의 비교 기록이다. [배선도](firmware/docs/HARDWARE.md) · [장착 치수](firmware/docs/HARDWARE_FIT_CHECK.md) · [조립 순서](firmware/docs/HARDWARE_ASSEMBLY_GUIDE.md) · [구매 계획](docs/PURCHASE_PLAN.md)
 
 ## Python 빠른 실행 (Windows PowerShell, Python 3.12)
 
@@ -51,6 +53,8 @@ python -m venv .venv
 `init-db`는 이전 로컬 개발 저장소 `storage/visionmachine.db`와 `storage/uploads/`를 준비한다. GPU 앱의 RGB 검사와 설치 인증 DB는 이 경로와 구분하며 [SERVER_GPU](server/docs/SERVER_GPU.md)를 따른다. `VM_STORAGE_DIR`로 저장 위치를 바꿀 수 있다. 이 CLI와 일반 uvicorn은 `.env`를 자동으로 읽지 않고 GPU 실행 스크립트는 `.env`를 읽는다.
 
 `scripts/check.py`는 의존성·pytest·계약/OpenAPI 동기화·합성 manifest·실제 localhost HTTP 기동을 점검한다. HTTP 점검 프로세스는 스크립트가 종료한다. Android 빌드·lint는 `apps/android/gradlew`로 별도 확인하며 실기기/센서/AI 성능 시험은 포함하지 않는다.
+
+GitHub Actions는 push와 pull request마다 프로젝트 문서의 상대 링크도 검사한다. [문서 링크 검사 방법](docs/VALIDATION.md#문서-링크-검사)
 
 Google Play 내부 시험 빌드와 서명키 취급은 [PLAY_INTERNAL_TEST](apps/android/docs/PLAY_INTERNAL_TEST.md)를 따른다. UI 개선 0.6.1 signed AAB를 2026-11-15 18:05(KST)에 기존 내부 테스트 트랙에 출시했다. Console의 ‘내부 테스터에게 제공됨’을 확인했다. 이전 0.6.0의 에뮬레이터 실서버 자동 연결·CUDA 분석 검증과 실제 휴대폰 왕복 시험은 구분한다. 앱 연결과 서버 준비 상태는 [STATUS](docs/STATUS.md)를 따른다.
 
