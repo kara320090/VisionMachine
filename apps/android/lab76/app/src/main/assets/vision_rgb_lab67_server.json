@@ -1,0 +1,17 @@
+{
+  "model_version": "rgb-b0-verified-six-ato-leaf5pct-seed17",
+  "model_sha256": "f41ee110114ea9dbe0d3bbf6a707138d28706e7eca9f767e24b348921f579d43",
+  "model_bytes": 8128939,
+  "validated_crops": [
+    "basil",
+    "bok_choy",
+    "cucumber",
+    "lettuce",
+    "pepper",
+    "tomato"
+  ],
+  "visual_abstain_crops": [
+    "kale",
+    "rosemary"
+  ]
+}

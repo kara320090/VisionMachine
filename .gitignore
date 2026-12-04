@@ -37,6 +37,7 @@ apps/android/app/src/androidTest/assets/private/
 *.db-shm
 *.apk
 *.aab
+/apps/android/lab76/app/src/main/jniLibs/
 *.hwp
 *.hwpx
 *.pdf

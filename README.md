@@ -1,6 +1,8 @@
 # VisionMachine / AgriClinic
 
-기존 Android 휴대폰의 정지사진과 USB-C 센서 실측을 연결하여 서버에서 저장·AI 분석하고 결과·근거·이력을 앱에 반환하는 캡스톤 프로젝트.
+아파트에서 작물을 처음 기르는 사람을 위한 컴퓨터비전 캡스톤 프로젝트. Android 앱에서 사진을 분석하고, UNO R4에 연결한 센서 4종으로 같은 화분의 환경을 기록한다. 원본 사진, 당시 점수, 센서값은 인증 웹에서 다시 조회할 수 있다.
+
+**[최종 제출 안내](docs/capstone/README.md)** · [제출용 Android 시험 앱 소스와 빌드](apps/android/lab76/README.md) · [학습 자료 재현 실행기](docs/capstone/reproduction/reproduce.py)
 
 ## 파트별 폴더
 

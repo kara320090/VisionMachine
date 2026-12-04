@@ -1,0 +1,13 @@
+{
+  "apk_sha256": "742807e254d40c12329b30aa37f7315a751032b4e804ebf9014592513ec7c0b9",
+  "assets": {
+    "assets/candidate_efficientnet_b0_fp32.onnx": "3cda425533f806cfe9178202a6cff9f83ef5cf35dc3133321e1c45eb6d08ad2c",
+    "assets/paired_organ_seed17.onnx": "4551638dd5af86ddf0e9ba4a1628bed69bac56b1c115e92068c6160959c65d6d",
+    "assets/tomato_leaf_natural5pct_seed2026_fp32.onnx": "0cf9d6fcb59c605844fe9b6ad6ecb30223bc8d0fb145879f3cac0621e01e75fd",
+    "assets/vision_rgb_qat_sel64_u8s8.onnx": "62118b738e05eda8fe02d712d3af8a78d441d5f66e032347e7a0e43508c1d26f",
+    "lib/arm64-v8a/libvmrgb.so": "68a5bece9d35a47cb16ceb3eca9441756bb6084c6f897607e2b3267882918a46",
+    "lib/armeabi-v7a/libvmrgb.so": "e65acba62b92220202577f5487bb614c4e7e3fceb0e77df96f51f4f5e32bcf91",
+    "lib/x86/libvmrgb.so": "f22af021340cda08f75938f4e96c485c77f15fea2ca596dbd912e3ead60f468c",
+    "lib/x86_64/libvmrgb.so": "228b5206cc164bbbed2ee88769c24fd30e75a7540dc9c4b6e6d723f16f0647d0"
+  }
+}
