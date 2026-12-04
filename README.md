@@ -2,7 +2,11 @@
 
 아파트에서 작물을 처음 기르는 사람을 위한 컴퓨터비전 캡스톤 프로젝트. Android 앱에서 사진을 분석하고, UNO R4에 연결한 센서 4종으로 같은 화분의 환경을 기록한다. 원본 사진, 당시 점수, 센서값은 인증 웹에서 다시 조회할 수 있다.
 
-**[최종 제출 안내](docs/capstone/README.md)** · [제출용 Android 시험 앱 소스와 빌드](apps/android/lab76/README.md) · [학습 자료 재현 실행기](docs/capstone/reproduction/reproduce.py)
+## 최종 제출 및 평가 근거
+
+**[평가항목별 근거 01~22](docs/capstone/README.md#평가항목별-근거)** · **[최종 ZIP 파일 위치](docs/capstone/README.md#최종-zip-파일-위치)** · [학습과 앱 재현](docs/capstone/README.md#학습과-앱-재현)
+
+보고서 58쪽에서 01~16번의 근거를, 최종 PPT 33장에서 실물 시연을 확인할 수 있다. 발표 자료와 질의응답 근거는 평가항목별 표의 17~22번에 있다.
 
 ## 파트별 폴더
 
