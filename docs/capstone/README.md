@@ -82,6 +82,12 @@
 
 결과 화면과 배선 이미지는 `05_결과물_이미지와_영상/`에 있다. 서식 6 작성본은 1인 1쪽씩 총 5쪽이다. 전체 데이터, 시험 APK, 발표 자료와 학교 서류는 학교 제출 ZIP으로 전달한다.
 
+## 공개 데이터 다운로드
+
+[GitHub 공개 데이터 릴리스](https://github.com/kara320090/VisionMachine/releases/tag/capstone-open-data-v1)에서 토마토·오이의 원본과 전처리 PNG 5,031쌍을 내려받을 수 있다. ZIP에 파일 대응표, SHA-256, 원자료 저자와 CC BY 4.0 라이선스 안내가 있다.
+
+공개 릴리스는 8종 프로젝트 데이터의 부분집합이다. AI Hub 원본과 단순 전처리본은 제공처의 이용 절차를 따른다. [AI Hub 이용 안내](https://aihub.or.kr/aihubnews/faq/list.do)
+
 ## 학습과 앱 재현
 
 ### 학습 입력 확인과 B0 재학습
